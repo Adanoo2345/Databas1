@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="se.kth.adanoo.databas1.controller.HelloController">
+
+    <!-- TOP: Sök-rad -->
+    <top>
+        <HBox spacing="10" style="-fx-padding: 10;">
+            <TextField fx:id="searchField" promptText="Sök..." HBox.hgrow="ALWAYS"/>
+            <ChoiceBox fx:id="searchTypeChoice"/>
+            <Button fx:id="searchButton" text="Sök" onAction="#onSearch"/>
+        </HBox>
+    </top>
+
+    <!-- CENTER: Tabell -->
+    <center>
+        <TableView fx:id="bookTable">
+            <columns>
+                <TableColumn fx:id="colIsbn" text="ISBN" prefWidth="160"/>
+                <TableColumn fx:id="colTitle" text="Titel" prefWidth="380"/>
+                <TableColumn fx:id="colRating" text="Betyg" prefWidth="80"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- BOTTOM: Knappar för B/C/D -->
+    <bottom>
+        <HBox spacing="10" style="-fx-padding: 10;">
+            <Button fx:id="addBookButton" text="Lägg till bok" onAction="#onAddBook"/>
+            <Button fx:id="rateBookButton" text="Betygsätt" onAction="#onRateBook"/>
+            <Button fx:id="detailsButton" text="Visa författare" onAction="#onDetails"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
